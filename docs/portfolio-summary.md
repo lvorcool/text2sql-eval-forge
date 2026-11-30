@@ -1,42 +1,24 @@
-# Portfolio summary
+# 作品集摘要
 
-## Project description
+## 项目描述
 
-Built a long-horizon Text2SQL benchmark environment on Harbor and
-Terminal-Bench-Science conventions. The environment asks an agent to install a
-database, explore a 95-table A-share company corpus, and synthesize a
-multi-dimensional Text2SQL evaluation set under executable-SQL, filtering,
-coverage, difficulty, and diversity constraints.
+构建了一个遵循 Harbor 和 Terminal-Bench-Science 规范的长程 Text2SQL 评测环境。任务要求 Agent 自行安装数据库，探索约 95 张 A 股上市公司数据表，并在 SQL 可执行性、过滤有效性、覆盖度、难度和多样性约束下合成多维度 Text2SQL 评测集。
 
-## Selected engineering outcomes
+## 主要工作
 
-- Designed a three-dimensional all-pass verifier spanning structure,
-  correctness, and diversity.
-- Added data-aware checks for selectivity, dispersion, and column coverage so
-  valid SQL cannot pass merely by using templates.
-- Built independent agent and verifier images, keeping verification offline and
-  reproducible.
-- Established Oracle `reward=1.0` and Nop `reward=0.0` baselines.
-- Analyzed a 143-step Claude Code + GLM-5.3 trial and separated agent-side
-  failures from an instruction-verifier mismatch.
-- Preserved component-level failures and full execution evidence instead of
-  presenting only an aggregate score.
+- 设计覆盖结构、正确性和多样性的三维全通过式 verifier；
+- 加入选择性、离散度和列覆盖等数据感知检查，使模板化 SQL 无法仅靠可执行性通过；
+- 分别构建 Agent 与 Verifier 镜像，保持验收环境离线、独立和可复现；
+- 建立 Oracle `reward=1.0`、Nop `reward=0.0` 的正负基线；
+- 分析 143 步 Claude Code + GLM-5.3 trial，区分 Agent 自身问题与 verifier/题面不一致；
+- 保留组件级失败记录和完整执行证据，而不是只展示一个聚合分数。
 
-## Resume-ready bullets
+## 可直接用于简历的描述
 
-- Designed and validated a long-horizon Harbor/Terminal-Bench environment for
-  Text2SQL evaluation-set synthesis over a 95-table MySQL corpus, with
-  deterministic Oracle and Nop baselines.
-- Implemented a three-dimensional all-pass reward covering structural
-  constraints, SQL execution/filter effectiveness, data-aware distribution
-  checks, and question/schema/AST diversity.
-- Analyzed a 143-step, $15 GLM-5.3 agent trial; identified verifier-instruction
-  inconsistency and agent self-check/metric-alignment gaps, then corrected and
-  revalidated the task to Oracle reward 1.0.
+- 设计并验证基于 Harbor/Terminal-Bench 的长程 Text2SQL 评测环境，覆盖约 95 张 MySQL 数据表，并建立确定性的 Oracle/Nop 正负基线。
+- 实现结构、正确性和多样性三维全通过 reward，覆盖 SQL 执行、过滤有效性、数据分布检查，以及问题、schema 和 AST 多样性。
+- 分析 143 步、约 15 美元的 GLM-5.3 Agent trial，定位 verifier 与题面不一致及 Agent 自检度量偏差，修正后重新验证至 Oracle reward 1.0。
 
-## Careful wording
+## 表述注意事项
 
-Use "designed a verifiable environment suitable for RL/agent evaluation" unless
-the repository later includes actual policy training or a multi-seed reward
-optimization experiment. Do not claim that the included runs trained an RL
-model.
+在仓库尚未加入实际策略训练或多随机种子 reward 优化实验前，建议表述为“设计了可用于强化学习/Agent 评估的可验证环境”。不要声称当前结果训练了强化学习模型。

@@ -1,37 +1,33 @@
-# Data provenance and redistribution
+# 数据来源与再分发说明
 
-The task depends on `listedcompany_full.sql.gz`, an approximately 95-table
-A-share listed-company relational database used for schema exploration and
-Text2SQL evaluation.
+任务依赖 `listedcompany_full.sql.gz`。这是一份约 95 张表的 A 股上市公司关系型数据库，用于 schema 探索和 Text2SQL 评测。
 
-SHA-256:
+SHA-256：
 
 ```text
 4170e35107ed132fb13123019c5e1f93eb1ee639421dd26d39efae922839aa9e
 ```
 
-The raw dump is excluded from Git by default because its redistribution terms
-are not established by the original archive. An authorized local copy must be
-placed in both `environment/` and `tests/` so the agent and verifier images can
-be built independently from their own Docker contexts:
+由于原始压缩包和任务文档没有提供足够的授权信息，当前无法确认数据库 dump 的公开再分发条件。因此，原始 dump 默认被 Git 忽略，不进入公开提交历史。
+
+本地运行时，可以将获得授权的副本安装到 Agent 和 Verifier 两个 Docker 构建上下文中：
 
 ```bash
 bash scripts/install_local_data.sh /path/to/listedcompany_full.sql.gz
 ```
 
-## Before public redistribution
+脚本会校验 SHA-256，并分别复制到：
 
-The original archive and task documentation do not contain enough licensing
-information to establish the dump's public redistribution terms. The raw dump
-is therefore ignored by Git. Verify the source, ownership, and applicable
-license before changing that policy.
+- `task/text2sql-eval-forge/environment/listedcompany_full.sql.gz`
+- `task/text2sql-eval-forge/tests/listedcompany_full.sql.gz`
 
-If redistribution is not permitted:
+## 改变发布策略前
 
-1. remove both `listedcompany_full.sql.gz` files from the public tree;
-2. publish the SHA-256 and a controlled download/preparation procedure;
-3. keep the verifier statistics tied to that exact dump;
-4. document any access restrictions in the README.
+必须先确认数据来源、所有权和再分发许可。
 
-The code and historical run evidence can be published independently of the raw
-data once those steps are complete.
+如果不能公开数据：
+
+1. 继续保持两份 dump 被 Git 忽略；
+2. 公开 SHA-256 和受控获取方式；
+3. 确保 Verifier 统计文件对应同一份数据；
+4. 在 README 中说明复现所需的数据限制。

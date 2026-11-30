@@ -1,34 +1,27 @@
-# Repository security and artifact handling
+# 仓库安全与日志处理
 
-The included job logs are execution evidence and may contain paths, prompts,
-model output, session identifiers, and generated code. Treat future logs as
-potentially sensitive until reviewed.
+仓库中的 job 日志属于运行证据，可能包含路径、prompt、模型输出、session ID 和自动生成的代码。新日志在发布前都应当被视为潜在敏感内容。
 
-## Scan status
+## 当前扫描结果
 
-On 2026-11-30, the repository was checked with:
+2026-11-30 对仓库执行了以下检查：
 
-- `detect-secrets` 1.5.0 across all non-binary files
-- High-confidence scans for common cloud, GitHub, Slack, and private-key tokens
-- Searches for local home directories and temporary workspace paths
+- 使用 `detect-secrets` 1.5.0 扫描全部非二进制文件；
+- 检查常见的云平台、GitHub、Slack token 和私钥格式；
+- 检查本机用户目录和个人临时工作目录。
 
-No verified API keys, bearer credentials, passwords, or private keys were
-identified. Local `/Users/<name>` and temporary directory components were
-replaced with placeholders in the published copies.
+没有发现已验证的 API Key、Bearer 凭据、密码或私钥。公开副本中的本机用户路径和临时目录已经替换为占位符。
 
-High-entropy identifiers remain in some logs. These are model message
-signatures, session UUIDs, content hashes, or task checksums and are retained
-for traceability.
+部分日志仍包含高熵字符串。这些内容经过检查属于模型消息签名、session UUID、内容哈希或任务校验和，因此作为溯源信息保留。
 
-## Before publishing new runs
+## 发布新 job 前
 
-Run:
+运行：
 
 ```bash
 bash scripts/check_public_repo.sh
 ```
 
-Review every finding rather than committing an unreviewed generated log.
-Never publish a configuration file such as `~/.harbor/*-setting.json`.
+所有扫描结果都应人工复核。不要把 `~/.harbor/*-setting.json` 等本地配置文件直接提交。
 
-To report a possible credential exposure, contact wang.nlqf@163.com.
+如果发现可能的凭据泄露，请联系 wang.nlqf@163.com。

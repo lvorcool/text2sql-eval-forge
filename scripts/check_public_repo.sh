@@ -13,7 +13,7 @@ if rg -n -i \
   -e 'xox[baprs]-[A-Za-z0-9-]{10,}' \
   -e 'BEGIN (RSA|OPENSSH|EC) PRIVATE KEY' \
   .; then
-  echo "Potential credential pattern found." >&2
+  echo "发现疑似凭据格式。" >&2
   failed=1
 fi
 
@@ -22,7 +22,7 @@ if rg -n -e '/Users/[A-Za-z0-9._-]+' -e '/home/[A-Za-z0-9._-]+' . \
   --glob '!docs/**' \
   --glob '!SECURITY.md' \
   --glob '!scripts/check_public_repo.sh'; then
-  echo "Unredacted local path found." >&2
+  echo "发现未脱敏的本机路径。" >&2
   failed=1
 fi
 
@@ -33,17 +33,17 @@ if command -v detect-secrets >/dev/null 2>&1; then
 
   if jq -e '[.results[][] | select(.is_verified == true)] | length > 0' \
     "$scan_file" >/dev/null; then
-    echo "detect-secrets found a verified credential." >&2
+    echo "detect-secrets 发现了已验证凭据。" >&2
     failed=1
   fi
 
-  echo "detect-secrets result: $scan_file"
+  echo "detect-secrets 扫描结果：$scan_file"
 else
-  echo "detect-secrets is not installed; high-confidence checks completed." >&2
+  echo "未安装 detect-secrets；高置信度规则检查已完成。" >&2
 fi
 
 if (( failed )); then
   exit 1
 fi
 
-echo "Public repository checks passed."
+echo "公开仓库检查通过。"

@@ -1,17 +1,17 @@
-# Trial summary
+# 历史 trial 摘要
 
-| Field | Value |
+| 项目 | 内容 |
 |---|---|
 | Agent | Claude Code + GLM-5.3 |
-| Steps | approximately 143 |
-| Runtime | 30m 09s |
-| Input tokens | 19,468,959 |
-| Cached input tokens | 19,187,072 |
-| Output tokens | 159,995 |
-| Cost | USD 15.002846 |
-| Final reward | 0.0 |
+| 步数 | 约 143 步 |
+| 耗时 | 30 分 09 秒 |
+| 输入 token | 19,468,959 |
+| 缓存输入 token | 19,187,072 |
+| 输出 token | 159,995 |
+| 成本 | 15.002846 美元 |
+| 最终 reward | 0.0 |
 
-## Passed components
+## 通过的组件
 
 - `files_exist`
 - `json_schema_valid`
@@ -25,14 +25,11 @@
 - `schema_coverage`
 - `select_field_diversity`
 
-## Failed components
+## 失败的组件
 
-- `difficulty_shape` (historical verifier mismatch, fixed in the current task)
-- `filter_effective`
-- `question_jaccard`
-- `sql_ast_diversity`
+- `difficulty_shape`：旧版 verifier 与题面不一致，当前版本已修复；
+- `filter_effective`；
+- `question_jaccard`；
+- `sql_ast_diversity`。
 
-The agent reported that its own self-check passed. The divergence shows that a
-self-verifier must reuse the authoritative metric definitions rather than a
-nearby proxy.
-
+Agent 侧自检曾报告全部通过，但正式 verifier 未通过。这说明自检工具必须复用权威 verifier 的度量定义，而不是使用相近但不一致的替代算法。

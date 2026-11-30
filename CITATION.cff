@@ -1,10 +1,10 @@
 cff-version: 1.2.0
-message: If you use this task or its verifier design, please cite this repository.
+message: 使用本任务或其 verifier 设计时，请引用本仓库。
 type: software
 title: "Text2SQL Eval Forge"
 abstract: >-
-  A long-horizon Harbor task for synthesizing a verifiable Text2SQL evaluation
-  set from a realistic multi-domain relational database.
+  一个基于 Harbor 的长程任务，用于从真实多领域关系型数据库合成可验证的
+  Text2SQL 评测集。
 authors:
   - family-names: Wang
     given-names: Xia

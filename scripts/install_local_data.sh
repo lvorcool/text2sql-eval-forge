@@ -2,7 +2,7 @@
 set -euo pipefail
 
 if [[ $# -ne 1 ]]; then
-  echo "usage: $0 /path/to/listedcompany_full.sql.gz" >&2
+  echo "用法：$0 /path/to/listedcompany_full.sql.gz" >&2
   exit 2
 fi
 
@@ -11,7 +11,7 @@ source_dump="$1"
 expected="4170e35107ed132fb13123019c5e1f93eb1ee639421dd26d39efae922839aa9e"
 
 if [[ ! -f "$source_dump" ]]; then
-  echo "dump not found: $source_dump" >&2
+  echo "找不到数据文件：$source_dump" >&2
   exit 1
 fi
 
@@ -22,9 +22,9 @@ else
 fi
 
 if [[ "$actual" != "$expected" ]]; then
-  echo "SHA-256 mismatch" >&2
-  echo "expected: $expected" >&2
-  echo "actual:   $actual" >&2
+  echo "SHA-256 不匹配" >&2
+  echo "预期值：$expected" >&2
+  echo "实际值：$actual" >&2
   exit 1
 fi
 
@@ -35,4 +35,4 @@ install -p -m 644 \
   "$source_dump" \
   "$repo_root/task/text2sql-eval-forge/tests/listedcompany_full.sql.gz"
 
-echo "Installed verified dump into both Docker build contexts."
+echo "已校验数据并安装到两个 Docker 构建上下文。"

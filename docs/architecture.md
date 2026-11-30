@@ -1,65 +1,52 @@
-# Architecture
+# 任务架构
 
-## Environment
+## 环境设计
 
-Harbor starts an Ubuntu environment containing:
+Harbor 启动的 Ubuntu 环境包含：
 
-- `/app/data/listedcompany_full.sql.gz`
-- `/app/output/` for the evaluation-set submission
-- Public network access during the agent phase, allowing database
-  installation and exploration
+- `/app/data/listedcompany_full.sql.gz`；
+- `/app/output/`，用于存放 Agent 提交的评测集；
+- Agent 阶段允许公网访问，以便安装数据库和探索数据。
 
-The verifier runs in a separate, network-isolated environment with its own
-database image. This prevents the verifier from depending on services installed
-by the agent.
+Verifier 在独立、无网络的容器中运行，并预先把数据库 bake 进镜像。这样验收不依赖 Agent 在考场中安装的服务，提升可重复性。
 
-## Agent workflow
+## Agent 工作流
 
 ```mermaid
 flowchart TD
-    A[Install database engine] --> B[Import 95-table dump]
-    B --> C[Explore schema and distributions]
-    C --> D[Generate 2:4:3:1
-        mixed-difficulty questions]
-    D --> E[Validate SQL execution and filters]
-    E --> F[Measure diversity and coverage]
-    F --> G[Repair failures]
-    G --> H[Write /app/output/eval_set.jsonl]
+    A[安装数据库] --> B[导入约 95 张表的数据]
+    B --> C[探索 schema 和数据分布]
+    C --> D[按 2:4:3:1 生成不同难度的问题]
+    D --> E[验证 SQL 执行和过滤条件]
+    E --> F[检查问法、库表和 AST 多样性]
+    F --> G[修复失败项]
+    G --> H[写入 /app/output/eval_set.jsonl]
 ```
 
-The environment intentionally leaves database setup to the agent. This makes
-environment construction part of the long-horizon task instead of a hidden
-precondition.
+题目故意不替 Agent 准备数据库。环境搭建本身属于长程任务的一部分，而不是隐藏的前置条件。
 
-## Reward structure
+## Reward 结构
 
-The verifier has three groups:
+Verifier 包含三个检查组。
 
-### Structure
+### 结构
 
-Checks output presence, JSONL validity, sample count, difficulty distribution,
-and SQL shape.
+检查输出是否存在、JSONL 是否合法、样本数量、难度分布和 SQL 形态。
 
-### Correctness
+### 正确性
 
-Checks SQL executability, non-empty results, effective filters, and three
-data-aware properties:
+检查 SQL 是否可执行、结果是否非空、过滤条件是否有效，以及三项数据感知指标：
 
-- selectivity;
-- result-to-database dispersion;
-- referenced-column coverage.
+- 选择性；
+- 结果与数据库的相对离散度；
+- 引用列覆盖。
 
-### Diversity
+### 多样性
 
-Checks unique questions and SQL, Jieba question similarity, keyword coverage,
-schema coverage, select-projection diversity, and AST-shape diversity.
+检查问题与 SQL 唯一性、Jieba 问题相似度、关键词覆盖、库表覆盖、SELECT 投影多样性和 SQL AST 形态多样性。
 
-Each group uses all-pass aggregation. A single failed component makes its group
-zero, and any zero group makes the final task reward zero.
+每个组都采用 `all-pass` 聚合：任意组件失败，该组得分为 0；任意组为 0，最终 reward 为 0。
 
-## Design trade-off
+## 设计取舍
 
-All-pass rewards make the environment strict and easy to validate, but they also
-hide partial progress in the scalar reward. The component-level
-`reward-details.json` artifacts are important for diagnosing agent behavior and
-should be retained alongside any aggregate result.
+全通过 reward 的判定严格且便于机器验证，但也会让标量 reward 隐藏部分进展。因此，`reward-details.json` 中的组件级结果必须与最终结果一起保留，才能分析 Agent 的真实行为。

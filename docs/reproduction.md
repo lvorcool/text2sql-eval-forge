@@ -1,21 +1,21 @@
-# Reproduction
+# 复现说明
 
-## Requirements
+## 环境要求
 
-- Harbor CLI
-- Docker or a Docker-compatible runtime
-- At least 10 GB free disk space
-- Network access for the first image build
-- An authorized copy of `listedcompany_full.sql.gz`
+- Harbor CLI；
+- Docker 或其他兼容运行时；
+- 至少 10 GB 可用磁盘空间；
+- 首次构建所需的网络访问；
+- 一份获得授权的 `listedcompany_full.sql.gz`。
 
-The recorded baseline used:
+本次基线使用：
 
-- Harbor 0.23.0
-- Docker 29.4.0 on OrbStack
+- Harbor 0.23.0；
+- OrbStack 上的 Docker 29.4.0。
 
-## Commands
+## 运行步骤
 
-Run from the repository root.
+在仓库根目录执行：
 
 ```bash
 bash scripts/install_local_data.sh /path/to/listedcompany_full.sql.gz
@@ -25,25 +25,26 @@ harbor run -p task/text2sql-eval-forge -a oracle -n 1 -o jobs
 harbor run -p task/text2sql-eval-forge -a nop -n 1 -o jobs
 ```
 
-Inspect either job:
+查看运行记录：
 
 ```bash
 harbor view jobs
 ```
 
-The Oracle command should finish with reward 1.0. Nop should finish with reward
-0.0.
+预期结果：
 
-## Clean-run note
+- Oracle：reward 1.0；
+- Nop：reward 0.0。
 
-The first Oracle attempt in this workspace timed out while pulling
-`ubuntu:24.04` during the 600-second environment startup window. After
-pre-pulling the image, Oracle completed in 2m 34s. This is why the recommended
-procedure includes `docker pull ubuntu:24.04`.
+## 关于首次超时
 
-## Artifact locations
+第一次运行 Oracle 时，`ubuntu:24.04` 尚未拉取，镜像下载消耗了 600 秒的环境启动时限，导致 `EnvironmentStartTimeoutError`。预先执行 `docker pull ubuntu:24.04` 后，Oracle 在 2 分 34 秒内完成。
 
-- Full job records: `jobs/<timestamp>/`
-- Per-trial result: `jobs/<timestamp>/<trial>/result.json`
-- Component reward breakdown: `jobs/<timestamp>/<trial>/verifier/reward-details.json`
-- Oracle output: `jobs/2026-11-30__21-11-39/text2sql-eval-forge__KTwX5Dm/artifacts/app/output/eval_set.jsonl`
+这不是任务 verifier 或参考解失败。
+
+## 主要产物
+
+- 完整 job：`jobs/<时间>/`；
+- trial 结果：`jobs/<时间>/<trial>/result.json`；
+- 组件级 reward：`jobs/<时间>/<trial>/verifier/reward-details.json`；
+- Oracle 输出：`jobs/2026-11-30__21-11-39/text2sql-eval-forge__KTwX5Dm/artifacts/app/output/eval_set.jsonl`。
