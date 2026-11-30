@@ -1,0 +1,20 @@
+{
+    "task": {
+        "path": "practice/text2sql-eval-forge"
+    },
+    "trial_name": "text2sql-eval-forge__YZ7fEQV",
+    "trials_dir": "jobs/2026-10-23__14-37-48",
+    "agent_setup_timeout_multiplier": 3.0,
+    "agent": {
+        "name": "claude-code",
+        "model_name": "glm-5.3",
+        "kwargs": {
+            "config": "/Users/<user>/.harbor/claude-glm-setting.json"
+        },
+        "env": {
+            "HTTP_PROXY": "http://host.docker.internal:7897",
+            "HTTPS_PROXY": "http://host.docker.internal:7897"
+        }
+    },
+    "job_id": "41b2a01e-2567-4d99-831f-471338d9b041"
+}

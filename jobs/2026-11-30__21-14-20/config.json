@@ -1,0 +1,13 @@
+{
+    "n_concurrent_trials": 1,
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "task/text2sql-eval-forge"
+        }
+    ]
+}

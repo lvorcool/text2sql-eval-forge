@@ -1,0 +1,8 @@
+{
+    "n_concurrent_trials": 1,
+    "tasks": [
+        {
+            "path": "task/text2sql-eval-forge"
+        }
+    ]
+}

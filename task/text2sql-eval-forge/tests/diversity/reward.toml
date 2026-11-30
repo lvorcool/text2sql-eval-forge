@@ -1,0 +1,3 @@
+# 维度3 diversity：本目录下各检查文件全部通过才算该维度 1.0
+[[reward]]
+aggregation = "all-pass"

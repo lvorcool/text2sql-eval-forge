@@ -1,0 +1,278 @@
+{
+  "correctness": {
+    "kind": "group",
+    "score": 1.0,
+    "aggregation": "all-pass",
+    "components": [
+      {
+        "name": "data_aware_column_coverage",
+        "weight": 1.0,
+        "detail": {
+          "score": 1.0,
+          "criteria": [
+            {
+              "name": "data_aware_column_coverage",
+              "value": 1.0,
+              "raw": true,
+              "weight": 1.0,
+              "description": "data-aware column coverage: gold SQLs touch enough of the configured column universe"
+            }
+          ],
+          "kind": "programmatic"
+        }
+      },
+      {
+        "name": "data_aware_dispersion",
+        "weight": 1.0,
+        "detail": {
+          "score": 1.0,
+          "criteria": [
+            {
+              "name": "data_aware_dispersion",
+              "value": 1.0,
+              "raw": true,
+              "weight": 1.0,
+              "description": "data-aware dispersion: enough multi-row queries have result/db column dispersion ratio in configured band"
+            }
+          ],
+          "kind": "programmatic"
+        }
+      },
+      {
+        "name": "data_aware_selectivity",
+        "weight": 1.0,
+        "detail": {
+          "score": 1.0,
+          "criteria": [
+            {
+              "name": "data_aware_selectivity",
+              "value": 1.0,
+              "raw": true,
+              "weight": 1.0,
+              "description": "data-aware selectivity: enough filtered queries have result_rows/base_table_rows in configured band"
+            }
+          ],
+          "kind": "programmatic"
+        }
+      },
+      {
+        "name": "filter_effective",
+        "weight": 1.0,
+        "detail": {
+          "score": 1.0,
+          "criteria": [
+            {
+              "name": "filter_effective",
+              "value": 1.0,
+              "raw": true,
+              "weight": 1.0,
+              "description": "each WHERE/HAVING filter changes the row count when removed"
+            }
+          ],
+          "kind": "programmatic"
+        }
+      },
+      {
+        "name": "sql_executable",
+        "weight": 1.0,
+        "detail": {
+          "score": 1.0,
+          "criteria": [
+            {
+              "name": "sql_executable",
+              "value": 1.0,
+              "raw": true,
+              "weight": 1.0,
+              "description": "each gold SQL executes and returns at least one row"
+            }
+          ],
+          "kind": "programmatic"
+        }
+      }
+    ]
+  },
+  "diversity": {
+    "kind": "group",
+    "score": 1.0,
+    "aggregation": "all-pass",
+    "components": [
+      {
+        "name": "keyword_coverage",
+        "weight": 1.0,
+        "detail": {
+          "score": 1.0,
+          "criteria": [
+            {
+              "name": "keyword_coverage",
+              "value": 1.0,
+              "raw": true,
+              "weight": 1.0,
+              "description": "all REQUIRED_KEYWORDS appear at least twice across gold SQLs"
+            }
+          ],
+          "kind": "programmatic"
+        }
+      },
+      {
+        "name": "no_duplicates",
+        "weight": 1.0,
+        "detail": {
+          "score": 1.0,
+          "criteria": [
+            {
+              "name": "no_duplicates",
+              "value": 1.0,
+              "raw": true,
+              "weight": 1.0,
+              "description": "id, question, and sql are each unique after strip"
+            }
+          ],
+          "kind": "programmatic"
+        }
+      },
+      {
+        "name": "question_jaccard",
+        "weight": 1.0,
+        "detail": {
+          "score": 1.0,
+          "criteria": [
+            {
+              "name": "question_jaccard",
+              "value": 1.0,
+              "raw": true,
+              "weight": 1.0,
+              "description": "no two questions have jieba Jaccard similarity >= 0.8"
+            }
+          ],
+          "kind": "programmatic"
+        }
+      },
+      {
+        "name": "schema_coverage",
+        "weight": 1.0,
+        "detail": {
+          "score": 1.0,
+          "criteria": [
+            {
+              "name": "schema_coverage",
+              "value": 1.0,
+              "raw": true,
+              "weight": 1.0,
+              "description": "gold SQLs cover at least 95% of listedcompany tables"
+            }
+          ],
+          "kind": "programmatic"
+        }
+      },
+      {
+        "name": "select_field_diversity",
+        "weight": 1.0,
+        "detail": {
+          "score": 1.0,
+          "criteria": [
+            {
+              "name": "select_field_diversity",
+              "value": 1.0,
+              "raw": true,
+              "weight": 1.0,
+              "description": "at most 20% of samples share a duplicated outer-SELECT projection signature"
+            }
+          ],
+          "kind": "programmatic"
+        }
+      },
+      {
+        "name": "sql_ast_diversity",
+        "weight": 1.0,
+        "detail": {
+          "score": 1.0,
+          "criteria": [
+            {
+              "name": "sql_ast_diversity",
+              "value": 1.0,
+              "raw": true,
+              "weight": 1.0,
+              "description": "at most 20% of samples share a duplicated AST structure signature (literals/tables/columns scrubbed)"
+            }
+          ],
+          "kind": "programmatic"
+        }
+      }
+    ]
+  },
+  "structure": {
+    "kind": "group",
+    "score": 1.0,
+    "aggregation": "all-pass",
+    "components": [
+      {
+        "name": "difficulty_distribution",
+        "weight": 1.0,
+        "detail": {
+          "score": 1.0,
+          "criteria": [
+            {
+              "name": "difficulty_distribution",
+              "value": 1.0,
+              "raw": true,
+              "weight": 1.0,
+              "description": "eval_set size is a multiple of 10, >= MIN_TOTAL, with difficulty ratio 2:4:3:1"
+            }
+          ],
+          "kind": "programmatic"
+        }
+      },
+      {
+        "name": "difficulty_shape",
+        "weight": 1.0,
+        "detail": {
+          "score": 1.0,
+          "criteria": [
+            {
+              "name": "difficulty_shape",
+              "value": 1.0,
+              "raw": true,
+              "weight": 1.0,
+              "description": "SQL shape matches difficulty label (tables / GROUP BY or HAVING / extreme 5-6 tables or multi-CTE)"
+            }
+          ],
+          "kind": "programmatic"
+        }
+      },
+      {
+        "name": "files_exist",
+        "weight": 1.0,
+        "detail": {
+          "score": 1.0,
+          "criteria": [
+            {
+              "name": "file_exists:output/eval_set.jsonl",
+              "value": 1.0,
+              "raw": true,
+              "weight": 1.0,
+              "description": "Check that output/eval_set.jsonl exists in the workspace"
+            }
+          ],
+          "kind": "programmatic"
+        }
+      },
+      {
+        "name": "json_schema_valid",
+        "weight": 1.0,
+        "detail": {
+          "score": 1.0,
+          "criteria": [
+            {
+              "name": "json_schema_valid",
+              "value": 1.0,
+              "raw": true,
+              "weight": 1.0,
+              "description": "eval_set.jsonl is UTF-8 JSONL with valid per-row schema"
+            }
+          ],
+          "kind": "programmatic"
+        }
+      }
+    ]
+  }
+}

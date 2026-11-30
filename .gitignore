@@ -1,0 +1,14 @@
+.DS_Store
+.env
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+build/
+dist/
+
+# Obtain the research dump separately and verify it with scripts/install_local_data.sh.
+task/**/environment/listedcompany_full.sql.gz
+task/**/tests/listedcompany_full.sql.gz

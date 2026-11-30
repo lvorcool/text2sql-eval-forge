@@ -1,0 +1,7 @@
+* text=auto
+*.gz binary
+*.sql.gz binary
+*.json text eol=lf
+*.jsonl text eol=lf
+*.log text eol=lf
+*.md text eol=lf

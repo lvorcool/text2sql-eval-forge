@@ -1,0 +1,16 @@
+Text2SQL Eval Forge
+Copyright 2026 Xia.wang
+
+This independent task follows conventions and infrastructure patterns from the
+Harbor and Terminal-Bench-Science projects:
+
+  https://github.com/harbor-framework/harbor
+  https://github.com/harbor-framework/terminal-bench-science
+
+Terminal-Bench-Science is distributed under the Apache License 2.0. The task
+source and documentation in this repository are distributed under the Apache
+License 2.0 unless a file states otherwise.
+
+The database dump required by the task is research/evaluation data. Its
+redistribution rights must be verified independently and it is excluded from
+this repository by default.
