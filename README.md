@@ -69,11 +69,20 @@ flowchart LR
 - 约 2 GB 内存；
 - 一份获得授权的 `listedcompany_full.sql.gz` 数据副本。
 
-数据库 dump 的来源和再分发许可尚未确认，因此默认不提交到 Git。先在本地安装并校验：
+数据库 dump 来自公开数据平台，但公开可下载不等同于允许再分发，因此默认不提交到 Git。
+
+如果当前工作区中的下面两个文件已经存在，就不需要执行安装脚本：
+
+- `task/text2sql-eval-forge/environment/listedcompany_full.sql.gz`
+- `task/text2sql-eval-forge/tests/listedcompany_full.sql.gz`
+
+只有在新克隆仓库、更换机器或文件缺失时，才需要准备数据并执行：
 
 ```bash
-bash scripts/install_local_data.sh /path/to/listedcompany_full.sql.gz
+bash scripts/install_local_data.sh "$HOME/Downloads/listedcompany_full.sql.gz"
 ```
+
+如果文件在其他位置，将路径替换为实际下载路径即可。
 
 然后运行基线：
 

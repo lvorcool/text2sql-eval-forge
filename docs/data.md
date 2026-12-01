@@ -8,12 +8,12 @@ SHA-256：
 4170e35107ed132fb13123019c5e1f93eb1ee639421dd26d39efae922839aa9e
 ```
 
-由于原始压缩包和任务文档没有提供足够的授权信息，当前无法确认数据库 dump 的公开再分发条件。因此，原始 dump 默认被 Git 忽略，不进入公开提交历史。
+该文件由作者从公开数据平台下载。公开可下载不等同于允许公开再分发，因此原始 dump 默认被 Git 忽略，不进入公开提交历史。
 
-本地运行时，可以将获得授权的副本安装到 Agent 和 Verifier 两个 Docker 构建上下文中：
+如果当前工作区已经存在两份数据，不需要再次执行安装脚本。只有新克隆、换机器或文件缺失时，才需要将下载好的副本安装到 Agent 和 Verifier 两个 Docker 构建上下文中：
 
 ```bash
-bash scripts/install_local_data.sh /path/to/listedcompany_full.sql.gz
+bash scripts/install_local_data.sh "$HOME/Downloads/listedcompany_full.sql.gz"
 ```
 
 脚本会校验 SHA-256，并分别复制到：

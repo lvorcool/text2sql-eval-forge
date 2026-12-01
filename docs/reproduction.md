@@ -18,12 +18,24 @@
 在仓库根目录执行：
 
 ```bash
-bash scripts/install_local_data.sh /path/to/listedcompany_full.sql.gz
 docker pull ubuntu:24.04
 
 harbor run -p task/text2sql-eval-forge -a oracle -n 1 -o jobs
 harbor run -p task/text2sql-eval-forge -a nop -n 1 -o jobs
 ```
+
+如果当前工作区已经存在以下两个文件，不需要执行数据安装脚本：
+
+- `task/text2sql-eval-forge/environment/listedcompany_full.sql.gz`
+- `task/text2sql-eval-forge/tests/listedcompany_full.sql.gz`
+
+只有新克隆、换机器或文件缺失时，才先执行：
+
+```bash
+bash scripts/install_local_data.sh "$HOME/Downloads/listedcompany_full.sql.gz"
+```
+
+如果文件在其他位置，将路径替换为实际下载路径即可。
 
 查看运行记录：
 
