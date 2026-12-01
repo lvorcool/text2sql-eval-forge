@@ -26,16 +26,16 @@
 
 ```mermaid
 flowchart LR
-    A[智能体] --> B[Harbor 环境]
-    B --> C[MySQL dump<br/>约 95 张表]
-    A --> D[/app/output/eval_set.jsonl]
-    D --> E[结构检查]
-    D --> F[正确性检查]
-    D --> G[多样性检查]
-    E --> H{全部通过}
+    A["智能体"] --> B["Harbor 环境"]
+    B --> C["MySQL dump<br/>约 95 张表"]
+    A --> D["/app/output/eval_set.jsonl"]
+    D --> E["结构检查"]
+    D --> F["正确性检查"]
+    D --> G["多样性检查"]
+    E --> H{"全部通过"}
     F --> H
     G --> H
-    H --> I[reward: 0 或 1]
+    H --> I["reward: 0 或 1"]
 ```
 
 | 维度 | 主要检查 |

@@ -1,3 +1,4 @@
+01b4ff5c30df34f3127dd607bff0cc1b29610d5a154e23d2dcaab376b0c0959a  docs/architecture.md
 033ea52c6690d167b686517dbde892589c6db5bb73ae2ac7e4a9c23fee6dbb0c  task/text2sql-eval-forge/tests/structure/files_exist.py
 04118a0f0296d9391f640f98a61464e518b50a6962dd728c377652ca5a9bc41b  jobs/2026-10-23__14-37-48/text2sql-eval-forge__YZ7fEQV/TRIAL_NOTES.md
 0990405eeca4603921d3b2fa452aa9b38b89541da92fe5eabe40eedc5d45404f  task/text2sql-eval-forge/instruction.md
@@ -8,6 +9,7 @@
 11b72fad66e1922dd2bb3f4694dbd2a2a905cf84040bf132e32b9ff2b70d0684  jobs/2026-11-30__21-14-20/text2sql-eval-forge__J9jC29U/lock.json
 11d84bf23ecf58d6a1a77d2c6702431e31899370c91a74ea172799c59f05fdd0  jobs/2026-11-30__21-11-39/text2sql-eval-forge__KTwX5Dm/result.json
 17fd3b3bc0bd879730232ae551a2fd867c9a5c924b2112a89125b7dcf0688ca5  jobs/2026-11-30__21-11-39/text2sql-eval-forge__KTwX5Dm/lock.json
+1aee81c5a301da98eb739840a8b3ce19e7ade04068e26bf32d3f30527289275e  README.md
 1b2bf3a04d97054c00154c2940c5675bf33665142c43922c677d1af057dd38bb  jobs/2026-11-30__21-11-39/text2sql-eval-forge__KTwX5Dm/agent/oracle.txt
 1f7a8788a9720a89741e1948f519feb27ccf0638291518122b377cb4ccc23451  jobs/2026-10-23__14-37-48/text2sql-eval-forge__YZ7fEQV/verifier/reward.json
 1f7a8788a9720a89741e1948f519feb27ccf0638291518122b377cb4ccc23451  jobs/2026-11-30__21-14-20/text2sql-eval-forge__J9jC29U/verifier/reward.json
@@ -19,12 +21,10 @@
 282e39248853dcc52fc43c5aaa3b7873743091678b38d3568f359d41717f6fc7  jobs/2026-11-30__21-14-20/text2sql-eval-forge__J9jC29U/config.json
 2ba8ef7dbb4bb2d7233b6e409af05f8685d7a07da7ec74ef62402a8a7894e713  jobs/2026-11-30__21-11-39/result.json
 325e0ef940528d6510c3076e4c64ec08eb72b19a90aecf5d943e924ac1537822  task/text2sql-eval-forge/tests/diversity/sql_ast_diversity.py
-334b01bbba170a6d3605e5f737b325e1b612317e71581493d2fafb188068758c  README.md
 37608f12aa94e2f0664397f1f0ee2664729e935302f73a9875223d4f338c4697  docs/portfolio-summary.md
 3782bac4a568461d76bd14f866c511588a9f412801317bb99d870bd39bb5b229  jobs/2026-10-23__14-37-48/text2sql-eval-forge__YZ7fEQV/config.json
 3795ad1dcad1ff009c9dff7577ab0d06561c515cccfcb9cbc671bc12cbece140  .gitattributes
 38c8a2b43e52df1efff4e4c5e77a18398366410b4f098094668378512e70680c  jobs/2026-10-23__14-37-48/text2sql-eval-forge__YZ7fEQV/SUMMARY.md
-459497daad3f17c98a50544bb14fa8eebdf706da15324e7dd20bfc18a0ce44b3  docs/architecture.md
 47649264351c4dc82fad38e971ba8c6474d2e3b8ddda2930ec702b48a9068b2f  task/text2sql-eval-forge/solution/generate_eval_set.py
 4ae2a9749bda7734d69cbf6065d0868af1873d7317fd202986daf20d091a4004  CITATION.cff
 4eb037727f0332dd8c83eab7f4d60e1fb91979806ab5417e2642b6847af0562b  task/text2sql-eval-forge/tests/diversity/question_jaccard.py
