@@ -65,12 +65,17 @@ flowchart LR
 - Docker，至少 10 GB 可用空间；
 - Harbor CLI；
 - 约 2 GB 内存；
-- 一份获得授权的 `listedcompany_full.sql.gz` 数据副本。
+- 约 2.2 MB 数据库 dump 已随仓库提供。
 
-数据库 dump 来自公开数据平台，但默认不提交到 Git。当前工作区已有数据时无需执行安装脚本；新克隆或文件缺失时才需要：
+数据库 dump 来自公开数据平台，并已确认允许公开用于任务复现和验证。文件分别位于：
 
-```bash
-bash scripts/install_local_data.sh "$HOME/Downloads/listedcompany_full.sql.gz"
+- `task/text2sql-eval-forge/environment/listedcompany_full.sql.gz`
+- `task/text2sql-eval-forge/tests/listedcompany_full.sql.gz`
+
+两份文件的 SHA-256 均为：
+
+```text
+4170e35107ed132fb13123019c5e1f93eb1ee639421dd26d39efae922839aa9e
 ```
 
 然后运行基线：
@@ -99,7 +104,7 @@ harbor view jobs
 ├── README.md
 ├── task/text2sql-eval-forge/   # Harbor 任务、环境、测试和参考解
 ├── jobs/                       # 基线结果、历史 trial 和原始日志
-├── scripts/                    # 数据安装与公开前检查脚本
+├── scripts/                    # 公开前检查脚本
 └── LICENSE
 ```
 
