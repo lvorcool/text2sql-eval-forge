@@ -1,8 +1,8 @@
 {
-    "id": "50707e08-16cd-491f-8b80-dd2ea901d266",
-    "started_at": "2026-11-30T21:11:39.361162",
-    "updated_at": "2026-11-30T21:14:13.363594",
-    "finished_at": "2026-11-30T21:14:13.363594",
+    "id": "14e8a25a-3734-4e34-b159-7ec81248c80b",
+    "started_at": "2026-12-01T12:45:49.921483",
+    "updated_at": "2026-12-01T12:46:27.412236",
+    "finished_at": "2026-12-01T12:46:27.412236",
     "n_total_trials": 1,
     "stats": {
         "n_completed_trials": 1,
@@ -12,37 +12,37 @@
         "n_cancelled_trials": 0,
         "n_retries": 0,
         "evals": {
-            "oracle__adhoc": {
+            "nop__adhoc": {
                 "n_trials": 1,
                 "n_errors": 0,
                 "metrics": [
                     {
-                        "correctness": 1.0,
-                        "diversity": 1.0,
-                        "reward": 1.0,
-                        "structure": 1.0
+                        "correctness": 0.0,
+                        "diversity": 0.0,
+                        "reward": 0.0,
+                        "structure": 0.0
                     }
                 ],
                 "pass_at_k": {},
                 "reward_stats": {
                     "correctness": {
-                        "1.0": [
-                            "text2sql-eval-forge__KTwX5Dm"
+                        "0.0": [
+                            "text2sql-eval-forge__L7Q6BRu"
                         ]
                     },
                     "diversity": {
-                        "1.0": [
-                            "text2sql-eval-forge__KTwX5Dm"
+                        "0.0": [
+                            "text2sql-eval-forge__L7Q6BRu"
                         ]
                     },
                     "structure": {
-                        "1.0": [
-                            "text2sql-eval-forge__KTwX5Dm"
+                        "0.0": [
+                            "text2sql-eval-forge__L7Q6BRu"
                         ]
                     },
                     "reward": {
-                        "1.0": [
-                            "text2sql-eval-forge__KTwX5Dm"
+                        "0.0": [
+                            "text2sql-eval-forge__L7Q6BRu"
                         ]
                     }
                 },

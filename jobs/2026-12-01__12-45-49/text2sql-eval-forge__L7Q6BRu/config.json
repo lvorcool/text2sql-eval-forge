@@ -1,0 +1,11 @@
+{
+    "task": {
+        "path": "task/text2sql-eval-forge"
+    },
+    "trial_name": "text2sql-eval-forge__L7Q6BRu",
+    "trials_dir": "jobs/2026-12-01__12-45-49",
+    "agent": {
+        "name": "nop"
+    },
+    "job_id": "14e8a25a-3734-4e34-b159-7ec81248c80b"
+}
